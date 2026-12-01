@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* Brand colours mirror content/site.ts */
+@theme {
+  --color-gold: #c47e01;
+  --color-gold-bright: #e3a12f;
+  --color-ink: #141414;
+  --color-charcoal: #1e1e1e;
+  --color-surface: #262626;
+  --color-line: #3a3a3a;
+  --color-bone: #efebe5;
+  --color-muted: #b8b2a9;
+
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Big Shoulders Display", "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-ink);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Page width: equal left and right edges everywhere */
+.wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.92;
+}
+
+/* ---------- Buttons: step on hover, press on click ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--ease-out-soft),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 80ms;
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.btn-gold:hover {
+  background: var(--color-gold-bright);
+}
+.btn-ghost {
+  border: 1.5px solid rgb(239 235 229 / 0.35);
+  color: var(--color-bone);
+}
+.btn-ghost:hover {
+  border-color: var(--color-bone);
+  background: rgb(239 235 229 / 0.06);
+}
+
+/* Underline that draws on hover */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 300ms var(--ease-out-soft);
+}
+.link-draw:hover {
+  background-size: 100% 1.5px;
+}
+
+/* ---------- Hero entrance (plays once on load) ---------- */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+[data-enter] {
+  animation: enter-up 800ms var(--ease-out-soft) both;
+  animation-delay: calc(var(--d, 0) * 90ms + 120ms);
+}
+.hero-img {
+  animation: hero-zoom 1800ms var(--ease-out-soft) both;
+}
+
+/* ---------- Reveal on scroll (only when JS + motion are allowed) ---------- */
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    transform 700ms var(--ease-out-soft);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+.motion-ok [data-reveal].is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* Address type moment: each line rises out of a mask */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.mask-line > span {
+  display: block;
+}
+.motion-ok [data-reveal] .mask-line > span {
+  transform: translateY(105%);
+  transition: transform 900ms var(--ease-out-soft);
+  transition-delay: calc(var(--i, 0) * 110ms + 100ms);
+}
+.motion-ok [data-reveal].is-shown .mask-line > span {
+  transform: none;
+}
+
+/* Steps: the gold line draws across when shown */
+.step-line {
+  transform-origin: left;
+}
+.motion-ok [data-reveal] .step-line {
+  transform: scaleX(0);
+  transition: transform 1200ms var(--ease-out-soft) 200ms;
+}
+.motion-ok [data-reveal].is-shown .step-line {
+  transform: scaleX(1);
+}
+
+/* Photo cards: lift 2px, photo zooms inside its frame */
+.card-lift {
+  transition:
+    transform 300ms var(--ease-out-soft),
+    border-color 300ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+.card-lift .card-img {
+  transition: transform 700ms var(--ease-out-soft);
+}
+.card-lift:hover .card-img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .motion-ok [data-reveal],
+  .motion-ok [data-reveal] .mask-line > span,
+  .motion-ok [data-reveal] .step-line {
+    opacity: 1;
+    transform: none;
+  }
+}
